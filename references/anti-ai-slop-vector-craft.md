@@ -1,0 +1,81 @@
+# Panduan Karya Vektor Anti-AI-Slop & Riset Pasar Microstock
+
+Dokumen ini memastikan karya yang dibuat lewat VectorCraft MCP terasa seperti ilustrasi studio profesional yang benar-benar dibeli desainer/perusahaan — bukan keluaran generik yang terlihat seperti *AI slop*.
+
+---
+
+## 1. Mengapa Karya Vektor Gagal Laku atau Ditolak (Gejala *AI Slop*)
+
+1. **Konsep Klise & Tanpa Pembeli Nyata**: Menggambar otak neon bercahaya, puzzle jabat tangan generik, atau blob manusia berjari aneh yang sudah jutaan duplikatnya di internet.
+2. **Geometri Primitif Kaku**: Menumpuk persegi panjang dan oval default tanpa kurva Bézier organik, tanpa ketebalan bervariasi, tanpa detail struktural.
+3. **Warna Default / Norak**: Memakai warna primer mentah (`#ff0000`, `#0000ff`) atau stroke hitam default `1 pt` di semua objek.
+4. **Potongan Palsu (*Fake Cutout*)**: Menutup bagian belakang memakai warna putih latar. Ketika pembeli mengganti background menjadi gelap/berwarna, potongan putih terlihat cacat dan ditolak reviewer.
+5. **Efek Raster Terselubung**: Memakai drop shadow, gaussian blur, outer glow, atau transparansi yang saat diekspor ke EPS 9 / Level 2 memicu rasterisasi bitmap.
+
+---
+
+## 2. Protokol Riset Pra-Gambar (Jangan Langsung Menggambar)
+
+### Langkah A: Riset Permintaan Pasar (`search_web`)
+Jalankan pencarian web sebelum menentukan topik:
+- Cek tanggal sekarang, cari kebutuhan **4–8 minggu ke depan** (musim, hari besar global, kuartal bisnis, kampanye ritel) ATAU niche **evergreen komersial** dengan *buyer intent* tinggi:
+  - **UI/SaaS & Fintech Spots**: Ilustrasi editorial modern tentang otomatisasi kerja, analitik energi bersih, keamanan data, pembayaran digital tanpa logo merek nyata.
+  - **Packaging, Label & Badges**: Bingkai botani apothecary, lencana kopi spesialti/bakery artisan, segel produk organik, stiker retro modern.
+  - **Infographic & Modular Sets**: Set ikon konsisten (9–16 ikon dalam satu grid), elemen diagram alur, komponen infografis yang mudah diedit per grup.
+  - **Botanical, Food & Lifestyle Craft**: Ilustrasi bahan kuliner bergaya linocut/risograph/flat editorial, tanaman hias interior, perlengkapan outdoor/camping.
+  - **Surface Patterns & Backgrounds**: Pola geometris/botani modern yang selaras untuk tekstil, sampul buku, atau kemasan.
+- **Rumus Validasi Topik**:
+  - *Siapa pembelinya?* (Agency kemasan? Tim marketing SaaS? Kreator presentasi?)
+  - *Bisa dipakai di mana?* (Hero banner web butuh copy space; set ikon butuh jarak rapi antar item; label butuh teks yang mudah diganti atau ornamen seimbang).
+  - *Apakah aman IP?* Pastikan nol logo asli, karakter berhak cipta, atau desain produk ikonik bermerek.
+
+### Langkah B: Riset Visual & Penyusunan Cetak Biru (*Blueprint*)
+Sebelum memanggil `draw_shape` / `draw_path`:
+1. Cari referensi bentuk nyata objek yang akan digambar (misalnya proporsi mesin espresso, bentuk daun eucalyptus asli, sudut perspektif isometrik panel surya, atau detail struktur lencana klasik).
+2. Tulis rencana teknis ringkas:
+   - **Gaya Visual**: Pilih satu gaya konsisten — misal *Modern Flat Editorial dengan Cel-Shading*, *Clean Monoline Badge Set*, *Mid-Century Geometric*, atau *Botanical Organic Cutout*.
+   - **Palet Terkurasi (4–8 warna hex)**:
+     - 1 Warna Latar/Kanvas netral atau kontras lembut
+     - 2–3 Warna Utama (Base + Shadow yang lebih gelap/dingin + Highlight yang lebih terang/hangat)
+     - 1–2 Warna Aksen berenergi tinggi untuk titik fokus (maksimal 10–15% area)
+   - **Pembagian Layer**: `Background`, `Midground`, `Hero`, `Shadows_Highlights`, `Foreground_Accents`.
+
+---
+
+## 3. Teknik Konstruksi Profesional di VectorCraft MCP
+
+### A. Kurva Bézier Halus (`draw_path`)
+- Gunakan objek anchor dengan handle `in` dan `out` (`[{x, y, in:[ix, iy], out:[ox, oy]}, ...]`) atau SVG `d` dengan `C`/`S`/`Q` alih-alih poligon patah.
+- Jaga simetri titik kontrol: pada puncak lengkungan halus, handle `in` dan `out` kolinear dengan jarak ~`0.552 × radius` untuk busur lingkaran mulus.
+- Gunakan `closed: true` (atau `Z` pada `d`) untuk **semua** bentuk yang memiliki `fill`.
+
+### B. Pathfinder untuk Potongan & Cel-Shading Nyata (`pathfinder`)
+- **Membuat Lubang Nyata**: Buat shape luar + shape lubang, lalu jalankan `pathfinder` `minusFront` (atau `object.compoundPath.make`) agar latar belakang terlihat tembus secara geometris!
+- **Membuat Bayangan / Highlight Terklip Rapi**:
+  1. Duplikasi siluet objek utama (`object.move {copy: true, dx: 0, dy: 0}` atau buat ulang path identik).
+  2. Buat shape pemotong bayangan yang lebih besar di atas sisi yang membelakangi cahaya.
+  3. Pilih keduanya, jalankan `pathfinder` `intersect` → hasil potongan bayangan presisi menempel pas di tepi siluet tanpa keluar garis!
+  4. Beri warna *shade* solid (15–25% lebih gelap + sedikit geser hue ke arah biru/ungu dingin) dengan `opacity: 100`, `stroke: "none"`.
+
+### C. Tekstur & Kedalaman Tanpa Raster (100% Aman EPS Level 2)
+- Hindari total: `blur.*`, `stylize.dropShadow`, `stylize.outerGlow`, serta `opacity < 100`.
+- Ganti dengan:
+  - **2–3-Tone Cel Shading** + **Rim Light tipis** (kurva lengkung terang di sisi cahaya).
+  - **Aksen Geometris Halus**: Garis highlight lengkung (`cap: "round"`), titik kilau berpola, dedaunan/awan berlapis, atau *stepped offset frame*.
+  - **Gradien Terkontrol**: Jika memakai gradien linear/radial, pertahankan kontras halus (misal langit senja atau badan silinder) dan wajib periksa hasil render `.eps` setelah konversi untuk memastikan tidak ada banding kasar.
+
+### D. Disiplin Ketebalan Garis & Alignment
+- Jika memakai gaya ber-outline (*inked/monoline*): gunakan ketebalan konsisten yang proporsional terhadap sisi terpendek desain (misal `~0.2%` dari `min(W, H)` untuk outline primer dan `~0.1%` untuk detail sekunder) dengan `cap: "round"`, `join: "round"`.
+- Untuk ikon, emblem, atau ilustrasi monoline yang akan sering di-resize pembeli, konversi stroke menjadi kurva tertutup lewat `object.path.outlineStroke` setelah revisi visual selesai.
+
+---
+
+## 4. Kriteria Lolos Inspeksi Visual (Loop Revisi)
+
+Saat meninjau `qa/preview_vN.png` dengan `read_file`, wajib tolak dan revisi ulang jika terlihat salah satu dari kondisi ini:
+- Siluet hero sulit dikenali saat di-zoom out kecil.
+- Ada elemen melayang tanpa sambungan logis atau sudut tajam patah di kurva yang seharusnya mulus.
+- Jarak antar item dalam set/grid tidak seragam (`object.align` / `align.distribute*` belum dipakai).
+- Teks belum dikonversi ke outline, jarak huruf (*kerning/padding*) sempit, atau terpotong bingkai.
+- Warna objek utama tenggelam dalam warna background (kontras nilai terang-gelap lemah).
+- Ukuran artboard dan margin pas mengikuti desain (`artboard.fitToArt` untuk objek terisolasi, atau bingkai proporsional untuk banner/poster), tanpa ruang kosong mubazir dan dengan total bounding box artwork yang memenuhi `>= 4 MP` untuk Shutterstock.

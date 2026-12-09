@@ -1,0 +1,267 @@
+=== ASSET 1: saas_monoline_ui_icons ===
+Slug / Base Filename : saas_monoline_ui_icons
+Vector EPS File      : saas_monoline_ui_icons.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : saas_monoline_ui_icons.jpg
+Illustrator AI File  : saas_monoline_ui_icons.ai
+Archive ZIP File     : saas_monoline_ui_icons.zip
+
+Title (56/70 chars):
+SaaS Monoline UI UX Workflow Icon Pack on Precision Grid
+
+Description (168/200 chars):
+3:2 minimalist monoline wireframe UI/UX icon pack featuring eight SaaS workflow symbols: dashboard, analytics, cloud sync, API webhook, users, pipeline, settings, bell.
+
+Top 10 Primary Keywords:
+ui icons, ux icons, saas icons, monoline wireframe, dashboard icon, analytics graph, cloud sync, api webhook, team users, workflow automation
+
+All Keywords (30/50):
+ui icons, ux icons, saas icons, monoline wireframe, dashboard icon, analytics graph, cloud sync, api webhook, team users, workflow automation, settings gear, notification bell, 24px grid, outline icons, software interface, web design, app ui, thin line, enterprise saas, developer tools, clean vector, minimalist ui, user interface, line art set, ui kit, symbol set, system icons, tech icons, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 19 (Technology) | Upload: saas_monoline_ui_icons.eps
+  - Shutterstock  : Technology, Signs/Symbols | Illustration=yes | Mature=no | Editorial=no | Upload: saas_monoline_ui_icons.eps
+  - Vecteezy     : License=pro | Upload: saas_monoline_ui_icons.eps
+  - VectorStock  : Technology, Signs/Symbols | Upload Pair: saas_monoline_ui_icons.zip + saas_monoline_ui_icons.jpg
+
+============================================================
+
+=== ASSET 2: ai_agent_squircle_icons ===
+Slug / Base Filename : ai_agent_squircle_icons
+Vector EPS File      : ai_agent_squircle_icons.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : ai_agent_squircle_icons.jpg
+Illustrator AI File  : ai_agent_squircle_icons.ai
+Archive ZIP File     : ai_agent_squircle_icons.zip
+
+Title (50/70 chars):
+AI Agent Soft-Depth Squircle App Tiles UI Icon Set
+
+Description (165/200 chars):
+1:1 square collection of nine soft-depth rounded squircle UI app tiles representing AI sparkle, copilot chat, neural network, code bot, voice wave, and smart search.
+
+Top 10 Primary Keywords:
+ai icons, app icons, squircle tiles, ui ux, artificial intelligence, copilot chat, neural network, machine learning, code bot, voice waveform
+
+All Keywords (30/50):
+ai icons, app icons, squircle tiles, ui ux, artificial intelligence, copilot chat, neural network, machine learning, code bot, voice waveform, document summary, vision scanner, automation gears, smart search, prompt ui, gradient tile, soft depth, 2027 ui, mobile launcher, saas badge, modern icons, chatbot glyph, tech icons, app launcher, workflow ai, ui design, digital product, clean symbols, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 19 (Technology) | Upload: ai_agent_squircle_icons.eps
+  - Shutterstock  : Technology, Business/Finance | Illustration=yes | Mature=no | Editorial=no | Upload: ai_agent_squircle_icons.eps
+  - Vecteezy     : License=pro | Upload: ai_agent_squircle_icons.eps
+  - VectorStock  : Technology, Business/Finance | Upload Pair: ai_agent_squircle_icons.zip + ai_agent_squircle_icons.jpg
+
+============================================================
+
+=== ASSET 3: fintech_duotone_icons ===
+Slug / Base Filename : fintech_duotone_icons
+Vector EPS File      : fintech_duotone_icons.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : fintech_duotone_icons.jpg
+Illustrator AI File  : fintech_duotone_icons.ai
+Archive ZIP File     : fintech_duotone_icons.zip
+
+Title (46/70 chars):
+Fintech and Crypto Duotone Banking UI Icon Set
+
+Description (166/200 chars):
+4:3 emerald and amber duotone fintech UI icon collection featuring digital wallet, vault shield, candlestick growth chart, currency swap, QR pay, coins, invoice, key.
+
+Top 10 Primary Keywords:
+fintech icons, banking ui, duotone icons, digital wallet, crypto assets, vault shield, stock chart, currency exchange, qr payment, savings coin
+
+All Keywords (30/50):
+fintech icons, banking ui, duotone icons, digital wallet, crypto assets, vault shield, stock chart, currency exchange, qr payment, savings coin, tax invoice, biometric key, payment app, mobile banking, emerald gold, financial dashboard, investment ui, defi icons, online checkout, receipt scan, money transfer, security token, ui symbols, modern finance, startup ui, business icons, clean vector, app navigation, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 3 (Business) | Upload: fintech_duotone_icons.eps
+  - Shutterstock  : Business/Finance, Technology | Illustration=yes | Mature=no | Editorial=no | Upload: fintech_duotone_icons.eps
+  - Vecteezy     : License=pro | Upload: fintech_duotone_icons.eps
+  - VectorStock  : Business/Finance, Technology | Upload Pair: fintech_duotone_icons.zip + fintech_duotone_icons.jpg
+
+============================================================
+
+=== ASSET 4: cybersec_dark_ui_icons ===
+Slug / Base Filename : cybersec_dark_ui_icons
+Vector EPS File      : cybersec_dark_ui_icons.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : cybersec_dark_ui_icons.jpg
+Illustrator AI File  : cybersec_dark_ui_icons.ai
+Archive ZIP File     : cybersec_dark_ui_icons.zip
+
+Title (48/70 chars):
+Dark-Mode Cybersecurity Zero-Trust UI Icon Sheet
+
+Description (166/200 chars):
+16:9 dark-mode cybersecurity dashboard UI icon sheet with cyan and teal verified shield, padlock, fingerprint biometric, firewall, radar, bug audit, passkey, and VPN.
+
+Top 10 Primary Keywords:
+cybersecurity icons, dark mode ui, zero trust, security glyphs, shield check, padlock vault, biometric fingerprint, firewall node, threat radar, bug audit
+
+All Keywords (30/50):
+cybersecurity icons, dark mode ui, zero trust, security glyphs, shield check, padlock vault, biometric fingerprint, firewall node, threat radar, bug audit, passkey chip, vpn globe, data privacy, authentication, network security, saas dark theme, cloud protection, developer dashboard, infosec icons, cyan line, encryption, access control, cyber defense, login security, tech glyphs, ui kit, enterprise security, clean vector, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 19 (Technology) | Upload: cybersec_dark_ui_icons.eps
+  - Shutterstock  : Technology, Signs/Symbols | Illustration=yes | Mature=no | Editorial=no | Upload: cybersec_dark_ui_icons.eps
+  - Vecteezy     : License=pro | Upload: cybersec_dark_ui_icons.eps
+  - VectorStock  : Technology, Signs/Symbols | Upload Pair: cybersec_dark_ui_icons.zip + cybersec_dark_ui_icons.jpg
+
+============================================================
+
+=== ASSET 5: ecommerce_clay_ui_icons ===
+Slug / Base Filename : ecommerce_clay_ui_icons
+Vector EPS File      : ecommerce_clay_ui_icons.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : ecommerce_clay_ui_icons.jpg
+Illustrator AI File  : ecommerce_clay_ui_icons.ai
+Archive ZIP File     : ecommerce_clay_ui_icons.zip
+
+Title (48/70 chars):
+E-Commerce Soft Clay Tactile Retail UI Icon Pack
+
+Description (163/200 chars):
+5:4 soft-clay cel-shaded e-commerce UI icon set featuring shopping cart, boutique tote bag, flash discount badge, parcel delivery truck, gift box, and rating star.
+
+Top 10 Primary Keywords:
+ecommerce icons, shopping ui, clay icons, retail app, shopping cart, gift tote bag, discount percent, delivery truck, gift box, verified star
+
+All Keywords (30/50):
+ecommerce icons, shopping ui, clay icons, retail app, shopping cart, gift tote bag, discount percent, delivery truck, gift box, verified star, online store, checkout icons, pos ui, 3d style vector, tactile ui, marketplace, customer rating, express shipping, promo badge, sales tag, coral tangerine, app graphics, storefront ui, soft shadow, modern retail, packaging, ui symbols, clean design, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 3 (Business) | Upload: ecommerce_clay_ui_icons.eps
+  - Shutterstock  : Business/Finance, Objects | Illustration=yes | Mature=no | Editorial=no | Upload: ecommerce_clay_ui_icons.eps
+  - Vecteezy     : License=pro | Upload: ecommerce_clay_ui_icons.eps
+  - VectorStock  : Business/Finance, Objects | Upload Pair: ecommerce_clay_ui_icons.zip + ecommerce_clay_ui_icons.jpg
+
+============================================================
+
+=== ASSET 6: healthtech_pill_icons ===
+Slug / Base Filename : healthtech_pill_icons
+Vector EPS File      : healthtech_pill_icons.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : healthtech_pill_icons.jpg
+Illustrator AI File  : healthtech_pill_icons.ai
+Archive ZIP File     : healthtech_pill_icons.zip
+
+Title (50/70 chars):
+HealthTech and Telemedicine Pill Card UI Icon Pack
+
+Description (165/200 chars):
+3:4 vertical healthcare UI mobile icon sheet with eight clinical pill cards for heart pulse ECG, stethoscope, capsule pill, telehealth screen, smartwatch, and chart.
+
+Top 10 Primary Keywords:
+healthtech icons, telemedicine ui, medical icons, healthcare app, heart ecg, stethoscope, capsule pill, doctor video, health smartwatch, thermometer
+
+All Keywords (30/50):
+healthtech icons, telemedicine ui, medical icons, healthcare app, heart ecg, stethoscope, capsule pill, doctor video, health smartwatch, thermometer, patient chart, first aid kit, clinical ui, wellness tracker, mobile health, mint navy, pill badges, hospital app, pharmacy ui, digital clinic, remote care, medical data, fitness tracker, clean glyphs, ux design, patient portal, health card, soft medical, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 16 (Science) | Upload: healthtech_pill_icons.eps
+  - Shutterstock  : Healthcare/Medical, Technology | Illustration=yes | Mature=no | Editorial=no | Upload: healthtech_pill_icons.eps
+  - Vecteezy     : License=pro | Upload: healthtech_pill_icons.eps
+  - VectorStock  : Healthcare/Medical, Technology | Upload Pair: healthtech_pill_icons.zip + healthtech_pill_icons.jpg
+
+============================================================
+
+=== ASSET 7: greentech_esg_ui_icons ===
+Slug / Base Filename : greentech_esg_ui_icons
+Vector EPS File      : greentech_esg_ui_icons.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : greentech_esg_ui_icons.jpg
+Illustrator AI File  : greentech_esg_ui_icons.ai
+Archive ZIP File     : greentech_esg_ui_icons.zip
+
+Title (48/70 chars):
+Green Tech Climate Sustainability UX Icon Poster
+
+Description (166/200 chars):
+5:7 earthy sustainability UX vector icon pack featuring solar energy grid, wind turbine, EV charging battery, zero carbon CO2 leaf, circular loop, and eco smart home.
+
+Top 10 Primary Keywords:
+green tech, sustainability icons, climate ux, esg reporting, solar panel, wind turbine, ev charging, carbon footprint, circular economy, eco home
+
+All Keywords (30/50):
+green tech, sustainability icons, climate ux, esg reporting, solar panel, wind turbine, ev charging, carbon footprint, circular economy, eco home, renewable energy, clean tech, sage green, bio digital, csr dashboard, zero carbon, electric vehicle, earth friendly, recycling loop, green ui, energy app, environmental, eco packaging, smart grid, net zero, organic geometric, ui symbols, modern climate, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 5 (The Environment) | Upload: greentech_esg_ui_icons.eps
+  - Shutterstock  : Nature, Technology | Illustration=yes | Mature=no | Editorial=no | Upload: greentech_esg_ui_icons.eps
+  - Vecteezy     : License=pro | Upload: greentech_esg_ui_icons.eps
+  - VectorStock  : Nature, Technology | Upload Pair: greentech_esg_ui_icons.zip + greentech_esg_ui_icons.jpg
+
+============================================================
+
+=== ASSET 8: cloud_isometric_icons ===
+Slug / Base Filename : cloud_isometric_icons
+Vector EPS File      : cloud_isometric_icons.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : cloud_isometric_icons.jpg
+Illustrator AI File  : cloud_isometric_icons.ai
+Archive ZIP File     : cloud_isometric_icons.zip
+
+Title (44/70 chars):
+Cloud DevOps Isometric UI Architecture Icons
+
+Description (171/200 chars):
+21:9 ultrawide isometric 3D style cloud infrastructure UI icon pack featuring server rack cluster, SQL database cylinders, Docker cube, API gateway shield, and global CDN.
+
+Top 10 Primary Keywords:
+cloud icons, isometric tech, devops ui, server rack, sql database, docker container, api gateway, global cdn, microservices, isometric illustration
+
+All Keywords (30/50):
+cloud icons, isometric tech, devops ui, server rack, sql database, docker container, api gateway, global cdn, microservices, isometric illustration, saas architecture, cloud hosting, network pipeline, backend infrastructure, system diagram, web services, data center, kubernetes, edge network, indigo coral, tech header, landing page, isometric ui, enterprise cloud, cyber shield, data storage, developer kit, clean geometry, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 19 (Technology) | Upload: cloud_isometric_icons.eps
+  - Shutterstock  : Technology, Abstract | Illustration=yes | Mature=no | Editorial=no | Upload: cloud_isometric_icons.eps
+  - Vecteezy     : License=pro | Upload: cloud_isometric_icons.eps
+  - VectorStock  : Technology, Abstract | Upload Pair: cloud_isometric_icons.zip + cloud_isometric_icons.jpg
+
+============================================================
+
+=== ASSET 9: bento_spatial_ui_kit ===
+Slug / Base Filename : bento_spatial_ui_kit
+Vector EPS File      : bento_spatial_ui_kit.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : bento_spatial_ui_kit.jpg
+Illustrator AI File  : bento_spatial_ui_kit.ai
+Archive ZIP File     : bento_spatial_ui_kit.zip
+
+Title (47/70 chars):
+Neo-Brutalist Bento Grid UI Utility Widgets Kit
+
+Description (169/200 chars):
+2:1 asymmetric Bento grid dashboard UI kit in neo-brutalist black ink outlines with hard shadows and pastel cards for timer, theme toggle, calendar, audio, search, docs.
+
+Top 10 Primary Keywords:
+bento grid, ui widgets, neo brutalist, dashboard cards, productivity ui, focus timer, theme switch, dark light toggle, calendar check, audio equalizer
+
+All Keywords (30/50):
+bento grid, ui widgets, neo brutalist, dashboard cards, productivity ui, focus timer, theme switch, dark light toggle, calendar check, audio equalizer, quick search, file folder, spatial os, modular layout, pastel brutalism, pomodoro widget, saas workspace, task manager, bold outline, ui components, web template, interface kit, notion style, app dashboard, modern ux, card layout, system widgets, clean vector, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 8 (Graphic Resources) | Upload: bento_spatial_ui_kit.eps
+  - Shutterstock  : Technology, Signs/Symbols | Illustration=yes | Mature=no | Editorial=no | Upload: bento_spatial_ui_kit.eps
+  - Vecteezy     : License=pro | Upload: bento_spatial_ui_kit.eps
+  - VectorStock  : Technology, Signs/Symbols | Upload Pair: bento_spatial_ui_kit.zip + bento_spatial_ui_kit.jpg
+
+============================================================
+
+=== ASSET 10: mobile_nav_solid_glyphs ===
+Slug / Base Filename : mobile_nav_solid_glyphs
+Vector EPS File      : mobile_nav_solid_glyphs.eps (EPS 9 / PostScript Level 2)
+Preview JPG File     : mobile_nav_solid_glyphs.jpg
+Illustrator AI File  : mobile_nav_solid_glyphs.ai
+Archive ZIP File     : mobile_nav_solid_glyphs.zip
+
+Title (48/70 chars):
+Mobile Navigation Toolbar Solid UI Glyphs Matrix
+
+Description (164/200 chars):
+3:1 panoramic app navigation glyph set of 16 solid high-contrast icons (home, search, compass, heart, bookmark, user, mail, bell, camera, share, trash, play, lock).
+
+Top 10 Primary Keywords:
+mobile ui, navigation icons, solid glyphs, app bar, tab bar, home icon, search glyph, heart favorite, bookmark, user profile
+
+All Keywords (30/50):
+mobile ui, navigation icons, solid glyphs, app bar, tab bar, home icon, search glyph, heart favorite, bookmark, user profile, inbox mail, notification bell, camera icon, share nodes, trash delete, download tray, play lock, filter sliders, plus add, active state, ios android, bottom nav, toolbar icons, filled icons, interface kit, high contrast, universal ui, minimal glyphs, vector, illustration
+
+Platform Categories & Settings:
+  - Adobe Stock : 19 (Technology) | Upload: mobile_nav_solid_glyphs.eps
+  - Shutterstock  : Signs/Symbols, Technology | Illustration=yes | Mature=no | Editorial=no | Upload: mobile_nav_solid_glyphs.eps
+  - Vecteezy     : License=pro | Upload: mobile_nav_solid_glyphs.eps
+  - VectorStock  : Signs/Symbols, Technology | Upload Pair: mobile_nav_solid_glyphs.zip + mobile_nav_solid_glyphs.jpg
