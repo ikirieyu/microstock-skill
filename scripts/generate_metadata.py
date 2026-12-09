@@ -73,6 +73,77 @@ SHUTTERSTOCK_CATEGORIES: set[str] = {
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 
+TRADEMARK_TERMS: tuple[str, ...] = (
+    "ios", "android", "iphone", "ipad", "macos", "apple watch", "apple pay", "airpods",
+    "windows os", "windows 10", "windows 11", "ms windows", "microsoft",
+    "google", "chrome", "safari", "youtube", "instagram", "facebook", "meta",
+    "whatsapp", "tiktok", "twitter", "linkedin", "snapchat", "pinterest", "reddit",
+    "discord", "telegram", "spotify", "netflix", "amazon", "aws", "azure",
+    "shopify", "stripe", "paypal", "visa", "mastercard", "amex", "bitcoin",
+    "ethereum", "docker", "kubernetes", "notion", "figma", "sketch", "photoshop",
+    "illustrator", "adobe", "canva", "slack", "zoom", "openai", "chatgpt",
+    "gemini", "claude", "copilot", "xbox", "playstation", "nintendo", "nike",
+    "adidas", "tesla", "uber", "airbnb",
+)
+TRADEMARK_RE = re.compile(r"\b(" + "|".join(re.escape(t) for t in TRADEMARK_TERMS) + r")\b", re.IGNORECASE)
+SPECIAL_TEXT_RE = re.compile(r"[^A-Za-z0-9 ,.\-']")
+SPECIAL_KW_RE = re.compile(r"[^A-Za-z0-9 \-]")
+STOP_STEMS: set[str] = {"and", "for", "the", "with", "set", "pack", "art", "design", "style"}
+
+
+def _check_trademarks_and_chars(
+    slug: str, title: str, description: str, keywords: list[str], allow_trademarks: bool = False
+) -> tuple[list[str], list[str]]:
+    """Detect commercial trademark risks, special chars, and repetitive keyword stems."""
+    errs: list[str] = []
+    warns: list[str] = []
+
+    if not allow_trademarks:
+        for field_name, text in [
+            ("slug", slug.replace("_", " ").replace("-", " ")),
+            ("title", title),
+            ("description", description),
+            ("keywords", ", ".join(keywords)),
+        ]:
+            hits = sorted({m.group(1).lower() for m in TRADEMARK_RE.finditer(text)})
+            if hits:
+                errs.append(
+                    f"Potential trademark term(s) {hits} in {field_name}; replace with generic terms to avoid Shutterstock/Adobe rejection."
+                )
+
+    for field_name, text in [("title", title), ("description", description)]:
+        bad = sorted(set(SPECIAL_TEXT_RE.findall(text)))
+        if bad:
+            errs.append(
+                f"Disallowed special character(s) {bad} in {field_name}; Shutterstock requires clean English prose without (), /, &, :, bullets, or symbols."
+            )
+
+    bad_kws = [(kw, sorted(set(SPECIAL_KW_RE.findall(kw)))) for kw in keywords if SPECIAL_KW_RE.search(kw)]
+    if bad_kws:
+        errs.append(
+            f"Disallowed special character(s) in keywords {bad_kws[:5]}; keep keywords alphanumeric ASCII + space/hyphen only."
+        )
+
+    # Check stem repetition across keywords (Shutterstock rejects repetitive words/phrases)
+    stem_counts: dict[str, int] = {}
+    for kw in keywords:
+        tokens = {tok.lower().rstrip("s") for tok in re.findall(r"[A-Za-z0-9]+", kw) if len(tok) >= 3}
+        for st in tokens:
+            if st in STOP_STEMS:
+                continue
+            stem_counts[st] = stem_counts.get(st, 0) + 1
+    repeated_err = {k: v for k, v in stem_counts.items() if v > 5}
+    repeated_warn = {k: v for k, v in stem_counts.items() if 4 <= v <= 5}
+    if repeated_err:
+        errs.append(
+            f"Repetitive keyword stem(s) {repeated_err} (>5 occurrences); diversify synonyms to prevent Shutterstock spam rejection."
+        )
+    if repeated_warn:
+        warns.append(
+            f"Keyword stem(s) {repeated_warn} appear 4-5 times; consider varying synonyms."
+        )
+    return errs, warns
+
 
 def normalize_keywords(raw: str | list[str]) -> list[str]:
     """Clean and deduplicate keywords while preserving original priority order."""
@@ -92,7 +163,7 @@ def normalize_keywords(raw: str | list[str]) -> list[str]:
     return cleaned
 
 
-def validate_item(item: dict[str, Any]) -> tuple[dict[str, Any], list[str], list[str]]:
+def validate_item(item: dict[str, Any], allow_trademarks: bool = False) -> tuple[dict[str, Any], list[str], list[str]]:
     """Validate metadata item against Adobe Stock, Shutterstock, Vecteezy, VectorStock rules."""
     errors: list[str] = []
     warnings: list[str] = []
@@ -164,6 +235,10 @@ def validate_item(item: dict[str, Any]) -> tuple[dict[str, Any], list[str], list
     vz_license = str(item.get("vecteezy_license", "pro")).strip().lower()
     if vz_license not in ("pro", "free", "editorial"):
         errors.append("vecteezy_license must be 'pro', 'free', or 'editorial'.")
+
+    c_errs, c_warns = _check_trademarks_and_chars(slug, title, description, keywords, allow_trademarks=allow_trademarks)
+    errors.extend(c_errs)
+    warnings.extend(c_warns)
 
     releases = str(item.get("releases", "")).strip()
     illustration = "yes" if item.get("illustration", True) else "no"
@@ -451,6 +526,7 @@ def main() -> int:
     parser.add_argument("--adobe-category", type=int)
     parser.add_argument("--shutterstock-categories")
     parser.add_argument("--vecteezy-license", default="pro")
+    parser.add_argument("--allow-trademarks", action="store_true", help="Allow trademarked terms for explicit editorial assets.")
     args = parser.parse_args()
 
     raw_items: list[dict[str, Any]]
@@ -476,7 +552,7 @@ def main() -> int:
     all_warnings: list[str] = []
 
     for idx, raw in enumerate(raw_items):
-        norm, errs, warns = validate_item(raw)
+        norm, errs, warns = validate_item(raw, allow_trademarks=args.allow_trademarks)
         if errs:
             all_errors.extend([f"Item {idx} ({raw.get('slug', '?')}): {e}" for e in errs])
         all_warnings.extend([f"Item {idx} ({raw.get('slug', '?')}): {w}" for w in warns])

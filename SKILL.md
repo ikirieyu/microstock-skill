@@ -64,12 +64,12 @@ Simpan setiap karya baru dalam folder proyek tersendiri di workspace agar siap u
 Bila pengguna meminta pembuatan banyak desain sekaligus (misalnya **10 desain berbeda dari 1 tema**) dalam satu perintah:
 
 1. **Matriks Keberagaman Wajib (Anti-Duplikat / Anti-*Similar Content*)**:
-   Setiap desain dalam batch **WAJIB berbeda 100%** pada seluruh 5 sumbu berikut agar tidak ditolak sebagai *similar content*:
-   - **Sub-konsep & Pembeli**: beda kegunaan komersial (misal poster cetak, banner web lebar, vertical story, set ikon UI, lencana stempel, kartu botani, scene isometrik, banner promo, pola seamless).
-   - **Gaya Visual**: beda teknik konstruksi (Bauhaus datar, paper-cut, retro synthwave, lineless botani, isometrik 3D-flat, monoline, flat UI grid, vintage ticket, celestial editorial, pola geometri).
-   - **Ukuran & Rasio Kanvas**: sesuaikan setiap desain dengan rasio alaminya (`3:4`, `21:9`, `16:9`, `5:7`, `1:1`, `3:2`, `3:1`, `9:16`).
+   Setiap desain dalam batch **WAJIB berbeda 100%** pada seluruh 5 sumbu berikut agar tidak ditolak Adobe Stock sebagai *Similar Content in Our Collection*:
+   - **Sub-konsep & Pembeli**: beda kegunaan komersial (misal poster cetak, banner web lebar, vertical story, adegan isometrik, kartu botani, kemasan artisan, bento widget asimetris, banner promo, pola seamless). **Maksimal 1 set ikon modular per batch 10 desain**, dan **dilarang membuat grid ikon/badge datar polos (`3×2`/`3×3`) di atas latar putih kosong** karena sangat jenuh dan sering ditolak sebagai *Similar Content*.
+   - **Gaya Visual**: beda teknik konstruksi (Bauhaus datar berlapis, paper-cut arsitektural, retro synthwave, linocut/woodcut botani, isometrik 3D-flat, bento neo-brutalist, dark-mode UI mockup, vintage ticket bertekstur, celestial editorial, pola geometri periodik).
+   - **Ukuran & Rasio Kanvas**: sesuaikan setiap desain dengan rasio alaminya (`3:4`, `21:9`, `16:9`, `5:7`, `1:1`, `3:2`, `3:1`, `9:16`, `4:3`, `5:4`).
    - **Palet Warna**: dilarang memakai palet yang sama antar desain.
-   - **Komposisi & Titik Fokus**: konstruksi geometri baru di setiap desain, tanpa mendaur ulang susunan objek.
+   - **Komposisi & Titik Fokus**: konstruksi geometri baru dengan kedalaman latar-tengah-depan (*full-bleed scene* atau bingkai penuh), tanpa mendaur ulang susunan grid kosong.
 2. **Inspeksi Visual Kolektif**: Render seluruh QA preview (atau contact sheet) dan periksa satu per satu dengan `read_file`; revisi desain mana pun yang masih memiliki cacat sebelum ekspor final.
 3. **Verifikasi Batch & Metadata Gabungan**:
    - Jalankan `package_and_verify.py --batch-root "<collection-dir>"` untuk mengecek seluruh 10 aset sekaligus.
@@ -85,8 +85,11 @@ Bila pengguna meminta pembuatan banyak desain sekaligus (misalnya **10 desain be
    - Cek tanggal hari ini dan targetkan **4–8 minggu ke depan** (momen musiman/event/kampanye komersial) atau kebutuhan evergreen B2B/komersial bervolume tinggi (lihat panduan niche di [anti-ai-slop-vector-craft.md](./references/anti-ai-slop-vector-craft.md)).
    - Cari query aktual: tren desain vektor microstock terbaru, kebutuhan desainer UI/kemasan/editorial, serta celah sub-niche yang spesifik (hindari tema klise *AI slop* yang jenuh).
    - Validasi **siapa pembelinya** (desainer web, studio kemasan, pembuat presentasi, penerbit editorial) dan bagaimana aset akan dipakai ulang (butuh *copy space*, isolasi objek yang mudah dipindah, atau modularitas set).
-2. **Audit Keamanan IP & Kepatuhan Microstock**:
+2. **Audit Keamanan IP, Trademark & Anti-Jenuh Microstock**:
    - **NOL** merek dagang, logo nyata, karakter berhak cipta, desain produk ikonik bermerek, wajah orang nyata, atau properti ikonik tanpa rilis.
+   - **NOL ikon tiruan logo aplikasi**: hindari tombol *play* dalam lingkaran/kotak yang mirip logo YouTube, gelembung pesan/kamera/peta yang menyerupai ikon merek OS/sosial media populer (`Visible Trademark` Shutterstock).
+   - **NOL kata merek di metadata**: dilarang menulis nama merek/OS/platform di `slug`, `title`, `description`, atau `keywords` (seperti `iOS`, `Android`, `Docker`, `Kubernetes`, `Notion`, `Instagram`, `TikTok`, `YouTube`, `Photoshop`, `Copilot`, `ChatGPT`). Gunakan istilah netral generik (`mobile app`, `container platform`, `workspace card`, `social story`, `ai assistant`).
+   - **Anti-Karakter Spesial & Stem Spamming**: gunakan hanya kalimat Bahasa Inggris bersih tanpa karakter `( ) [ ] / & : • ! ? © ® ™` di judul/deskripsi/keyword, dan jangan mengulang akar kata yang sama berlebih dalam daftar keyword.
 3. **Riset Proporsi Visual & Cetak Biru (*Blueprint*)**:
    - **Sesuaikan ukuran & rasio kanvas dengan desainnya** (jangan memaksa semua karya memakai rasio baku yang sama):
      - Pilih rasio aspek (`W : H`) yang paling tepat melayani subjek & fungsi desain — misal banner web `16:9` / `2:1` / `3:1`, poster atau kartu vertikal `4:5` / `3:4` / `2:3`, grid set ikon `3:2` / `4:3`, lencana/pola *seamless* `1:1`, atau proporsi bebas mengikuti siluet objek.

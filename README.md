@@ -128,6 +128,8 @@ flowchart LR
 | **Lighting & Depth** | `blur.gaussian`, drop shadows, `opacity < 100%` | Hard crisp cel-shading planes, opaque linear/radial gradients (EPS Level 2 safe) |
 | **Typography & Strokes** | Missing live fonts or hairline unexpanded strokes | Auto-converted via `type.createOutlines` & `object.path.outlineStroke` |
 | **Canvas Proportions** | Forced `4000×4000` regardless of layout | Design-driven aspect ratio (`1:1` to `21:9`) scaled cleanly to `15.0–24.0 MP` |
+| **Anti-Similar Content** | Repetitive `3×3` icon grids or `2027` stamp sheets on `#FFFFFF` | Max 1 modular set per 10-pack batch; scenic depth, full-bleed frames & asymmetric layouts |
+| **Trademark & Metadata Guard** | Brand words (`iOS`, `Android`, `Docker`), special chars, stem spam | Built-in pre-export validator blocking brand trademarks, `( ) / :` chars, and keyword spam |
 | **Visual Inspection** | Never inspected before packaging | Mandatory render check (`qa/preview_v1.png` → `v2.png` + `eps_roundtrip.png`) |
 | **Seamless Tiles** | Clipped or mismatched edges / blank masks | Edge-halved periodic symmetry clipped cleanly with `pathfinder intersect` |
 
@@ -202,19 +204,19 @@ Browse ready-to-upload real deliverables inside [`examples/`](examples/):
 **Adobe Stock (`adobestock.csv`)**
 ```csv
 Filename,Title,Keywords,Category,Releases
-saas_monoline_ui_icons.eps,SaaS Monoline UI UX Workflow Icon Pack on Precision Grid,"ui icons, ux icons, saas icons, ...",19,
+saas_monoline_ui_icons.eps,SaaS Monoline Workflow Symbols Pack on Precision Grid,"ui symbols, ux elements, saas interface, ...",19,
 ```
 
 **Shutterstock (`shutterstock.csv`)**
 ```csv
 Filename,Description,Keywords,Categories,Illustration,Mature Content,Editorial
-saas_monoline_ui_icons.eps,"3:2 minimalist monoline wireframe UI/UX icon pack featuring eight SaaS workflow symbols...","ui icons,ux icons,saas icons,...","Technology,Signs/Symbols",yes,no,no
+saas_monoline_ui_icons.eps,"Minimalist monoline wireframe interface pack featuring eight software workflow symbols...","ui symbols,ux elements,saas interface,...","Technology,Signs/Symbols",yes,no,no
 ```
 
 **Vecteezy (`vecteezy.csv`)** *(unquoted 4-column header, `QUOTE_ALL` data rows, lowercase license, no BOM)*
 ```csv
 Filename,Title,Keywords,License
-"saas_monoline_ui_icons.eps","SaaS Monoline UI UX Workflow Icon Pack on Precision Grid","ui icons, ux icons, saas icons, ...","pro"
+"saas_monoline_ui_icons.eps","SaaS Monoline Workflow Symbols Pack on Precision Grid","ui symbols, ux elements, saas interface, ...","pro"
 ```
 
 </details>

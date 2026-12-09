@@ -4,13 +4,15 @@ Dokumen ini memastikan karya yang dibuat lewat VectorCraft MCP terasa seperti il
 
 ---
 
-## 1. Mengapa Karya Vektor Gagal Laku atau Ditolak (Gejala *AI Slop*)
+## 1. Mengapa Karya Vektor Gagal Laku atau Ditolak (*AI Slop*, *Similar Content* & *Trademark*)
 
 1. **Konsep Klise & Tanpa Pembeli Nyata**: Menggambar otak neon bercahaya, puzzle jabat tangan generik, atau blob manusia berjari aneh yang sudah jutaan duplikatnya di internet.
-2. **Geometri Primitif Kaku**: Menumpuk persegi panjang dan oval default tanpa kurva Bézier organik, tanpa ketebalan bervariasi, tanpa detail struktural.
-3. **Warna Default / Norak**: Memakai warna primer mentah (`#ff0000`, `#0000ff`) atau stroke hitam default `1 pt` di semua objek.
-4. **Potongan Palsu (*Fake Cutout*)**: Menutup bagian belakang memakai warna putih latar. Ketika pembeli mengganti background menjadi gelap/berwarna, potongan putih terlihat cacat dan ditolak reviewer.
-5. **Efek Raster Terselubung**: Memakai drop shadow, gaussian blur, outer glow, atau transparansi yang saat diekspor ke EPS 9 / Level 2 memicu rasterisasi bitmap.
+2. **Grid Ikon / Badge Sederhana di Atas Putih Polos (*Similar Content* Adobe Stock)**: Menyusun 6–12 ikon datar sederhana atau stiker angka/teks (`2027`, `NEW YEAR`) dalam kotak grid seragam di atas `#FFFFFF` polos adalah format paling jenuh di Adobe Stock dan sangat sering ditolak sebagai *"Similar Content in Our Collection"*. Gantilah dengan adegan penuh latar (*full-bleed editorial scene*), tata letak Bento asimetris, kartu berdimensi, atau kemasan ilustratif kaya detail.
+3. **Kemiripan Visual & Kata Kunci Merek (*Visible Trademark* Shutterstock)**: Menggambar ikon yang menyerupai logo aplikasi nyata (seperti tombol *play* di dalam lingkaran berwarna yang identik ikon media player/YouTube, gelembung pesan/kamera/keranjang khas merek OS) atau mencantumkan kata bermerek di metadata (`iOS`, `Android`, `Docker`, `Kubernetes`, `Notion`, `Instagram`, `TikTok`, `ChatGPT`, `Copilot`).
+4. **Geometri Primitif Kaku**: Menumpuk persegi panjang dan oval default tanpa kurva Bézier organik, tanpa ketebalan bervariasi, tanpa detail struktural.
+5. **Warna Default / Norak**: Memakai warna primer mentah (`#ff0000`, `#0000ff`) atau stroke hitam default `1 pt` di semua objek.
+6. **Potongan Palsu (*Fake Cutout*)**: Menutup bagian belakang memakai warna putih latar. Ketika pembeli mengganti background menjadi gelap/berwarna, potongan putih terlihat cacat dan ditolak reviewer.
+7. **Efek Raster Terselubung**: Memakai drop shadow, gaussian blur, outer glow, atau transparansi yang saat diekspor ke EPS 9 / Level 2 memicu rasterisasi bitmap.
 
 ---
 
