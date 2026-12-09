@@ -1,10 +1,5 @@
 <div align="center">
 
-<img src="examples/previews/05_ramadan_2027_hero_banner.png" alt="VectorCraft Microstock Studio Hero Banner" width="100%" />
-
-<br />
-<br />
-
 # VectorCraft Microstock Studio
 
 **Automated, Anti-AI-Slop Vector Production & 4-Platform Packaging Skill for AI Agents**
