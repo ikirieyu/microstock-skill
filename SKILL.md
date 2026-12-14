@@ -100,9 +100,33 @@ Bila pengguna meminta pembuatan banyak desain sekaligus (misalnya **10 desain be
 
 ---
 
-## Fase 2: Konstruksi Vektor Anti-AI-Slop di VectorCraft (MCP)
+## Fase 2: Konstruksi Vektor Anti-AI-Slop di VectorCraft (Dual-Engine)
 
 Baca panduan teknik lengkap di [anti-ai-slop-vector-craft.md](./references/anti-ai-slop-vector-craft.md) dan referensi API MCP di [vectorcraft-mcp-cheatsheet.md](./references/vectorcraft-mcp-cheatsheet.md).
+
+Pilih **jalur konstruksi yang tepat** sesuai karakter objek agar ilustrasi tidak pernah terlihat kaku atau seperti primitif kasar:
+
+### Jalur A — Pipeline Organik / Realistis (`Unlimited-SVG` + Reference Art → VectorCraft)
+Gunakan jalur ini untuk **benda nyata yang kompleks, anatomi hewan/karakter, makanan/minuman detail, kendaraan, peralatan dapur/kopi, atau botani natural** yang akan terlihat kaku jika digambar manual dengan primitif sederhana:
+
+1. **Buat Gambar Referensi Bersih (`image-generator`)**:
+   - Minta subagent `image-generator` menghasilkan ilustrasi datar bergaya *editorial flat-vector / 2-tone cel-shading* dengan kontur halus presisi, latar polos seragam (krem/putih `#FFFFFF`), **tanpa grain foto, tanpa blur, tanpa drop shadow, tanpa teks, dan tanpa merek/logo**.
+   - Periksa gambar referensi dulu dengan `read_file`; ulangi jika ada distorsi anatomi, artefak teks, atau bayangan kabur.
+2. **Konversi Gambar → SVG Bersih EPS-9 ([unlimited_svg_bridge.py](./scripts/unlimited_svg_bridge.py))**:
+   ```powershell
+   python .agents/skills/vectorcraft-microstock/scripts/unlimited_svg_bridge.py --input "<ref_image>" --output "<project-dir>/<slug>/qa/<slug>_organic.svg" --backend auto --temperature 0.5
+   ```
+   - Urutan backend otomatis (`--backend auto`):
+     1. **`vllm`** (`UNLIMITED_SVG_URL` bila menjalankan server `baidu/Unlimited-SVG` lokal/cloud GPU)
+     2. **`hf-space`** (Hugging Face ZeroGPU Space `akhaliq/Unlimited-SVG-ZeroGPU`, mendukung `HF_TOKEN`)
+     3. **`hf-local`** (`baidu/Unlimited-SVG` via `transformers` + CUDA BF16 lokal)
+     4. **`vectorcraft-trace`** (*fallback* offline bawaan VectorCraft `imageTrace.makeAndExpand` `mode: "color"`, `overlapping`, `gradients: false`, `autoGrouping: false`, `byColor: true`, otomatis dirapatkan & diskalakan ke target MP).
+   - Script otomatis membuang bar letterbox abu-abu `#7F7F7F` dari *padding* `2048×2048` `Unlimited-SVG`, memulihkan `viewBox` rasio asli, serta membersihkan `<filter>`, `<image>`, dan `opacity < 1` agar aman untuk EPS Level 2.
+3. **Buka SVG di VectorCraft & Sempurnakan (`open_file`)**:
+   - Buka `<slug>_organic.svg` dengan `open_file`, rapikan warna/layer, tambahkan tipografi *outlined* atau bingkai komersial bila perlu via MCP, lalu jalankan `fit_canvas_to_design.py` (`15–24 MP`) dan lanjutkan ke Fase 3.
+
+### Jalur B — Konstruksi Geometris Langsung via MCP (`draw_shape` / `draw_path`)
+Gunakan jalur ini untuk **set ikon UI/UX presisi, pola *seamless* matematis, tipografi poster, kartu arsitektural, widget Bento, atau diagram isometrik teknis**:
 
 1. **Buat Dokumen Baru**:
    - Gunakan `command_run` → `file.new` dengan `units: "Points"`, `colorMode: "rgb"`, `rasterEffectsPpi: 300`, `width` & `height` sesuai ukuran alami atau proporsi desain di blueprint (origin `(0, 0)`).

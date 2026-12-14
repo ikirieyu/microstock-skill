@@ -6,6 +6,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/VectorCraft-MCP%20Server-6366F1?style=for-the-badge" alt="VectorCraft MCP" />
+  <img src="https://img.shields.io/badge/Unlimited--SVG-Hybrid%20Engine-EC4899?style=for-the-badge" alt="Unlimited-SVG Hybrid" />
   <img src="https://img.shields.io/badge/EPS-Level%202%20(EPS%209)-059669?style=for-the-badge" alt="EPS 9 Standard" />
   <img src="https://img.shields.io/badge/Canvas-15--24%20MP%20Adaptive-F59E0B?style=for-the-badge" alt="Adaptive MP" />
   <img src="https://img.shields.io/badge/Agencies-Adobe%20|%20SS%20|%20Vecteezy%20|%20VS-0F172A?style=for-the-badge" alt="4 Microstock Agencies" />
@@ -26,7 +27,7 @@
 
 ## Overview
 
-**VectorCraft Microstock Studio** (`vectorcraft-microstock`) turns an AI coding agent into a disciplined commercial vector studio driving **VectorCraft** over MCP (`vectorcraft-cli mcp`). Instead of exporting raw, flat, rejected primitives, every asset passes through **live market research**, **design-driven adaptive canvas sizing**, **clean Bezier & Pathfinder construction**, **iterative PNG visual inspection**, **EPS Level 2 roundtrip verification**, and **automated 4-agency metadata generation**.
+**VectorCraft Microstock Studio** (`vectorcraft-microstock`) turns an AI coding agent into a disciplined commercial vector studio driving **VectorCraft** over MCP (`vectorcraft-cli mcp`), paired with a **Dual-Engine Organic Bridge** powered by **Baidu [`Unlimited-SVG`](https://github.com/baidu/Unlimited-SVG)** (plus offline VectorCraft multi-color `imageTrace` fallback). Complex real-world products, silhouettes, food, and characters look authentic and natural rather than stiff geometric boxes—and still pass **live market research**, **design-driven adaptive canvas sizing**, **iterative PNG visual inspection**, **EPS Level 2 roundtrip verification**, and **automated 4-agency metadata generation**.
 
 > [!TIP]
 > **One prompt → 10 completely distinct commercial assets.**  
@@ -104,14 +105,29 @@ Every asset below was engineered purely with VectorCraft vector commands—**100
   </tr>
 </table>
 
+### Batch C — Lifelike Organic & Product Vectors (Dual-Engine Bridge)
+
+<table>
+  <tr>
+    <td width="100%" align="center">
+      <img src="examples/previews/09_espresso_organic_vector.png" alt="Vintage Copper Espresso Machine Vector" width="68%" />
+      <br />
+      <strong>Vintage Copper Lever Espresso Craft</strong><br />
+      <sub><code>4:3</code> • <code>4619×3464</code> (16.00 MP) • Reference Art → <code>unlimited_svg_bridge.py</code> → 1,271 Pure Opaque Paths • Zero Fonts/Rasters • EPS 9 Verified</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Workflow Architecture
 
 ```mermaid
 flowchart LR
-    A["1. Market Research<br/>(Seasonal & Demand Trends)"] --> B["2. 5-Axis Diversity<br/>& Adaptive Canvas Blueprint"]
-    B --> C["3. VectorCraft MCP<br/>(Beziers, Pathfinder, Cel-Shade)"]
+    A["1. Market Research<br/>(Trends & Keywords)"] --> B["2. 5-Axis Diversity<br/>& Adaptive Canvas"]
+    B -->|Path A: Organic & Real-World| B1["2A. Reference Art<br/>+ Unlimited-SVG / VC Trace"]
+    B -->|Path B: UI, Geometric & Patterns| C["3. VectorCraft MCP<br/>(Beziers, Pathfinder, Cel-Shade)"]
+    B1 -->|EPS-9 SVG Sanitize| C
     C --> D["4. Visual QA Loop<br/>(PNG Inspection & Revisions)"]
     D -->|Issues Found| C
     D -->|Clean| E["5. Microstock Export<br/>(EPS 9, JPG, AI, EPS-ZIP)"]
@@ -124,7 +140,7 @@ flowchart LR
 
 | Quality Gate | Typical Unverified AI Output | VectorCraft Microstock Studio |
 | :--- | :--- | :--- |
-| **Geometry** | Crushed ellipses & misaligned primitives | Precision SVG Bezier curves + Pathfinder booleans (`minusFront`, `unite`, `intersect`) |
+| **Geometry & Realism** | Crushed ellipses & stiff boxy primitives | Dual-engine: **Unlimited-SVG / VC Color Trace** for organic forms + Bezier/Pathfinder booleans |
 | **Lighting & Depth** | `blur.gaussian`, drop shadows, `opacity < 100%` | Hard crisp cel-shading planes, opaque linear/radial gradients (EPS Level 2 safe) |
 | **Typography & Strokes** | Missing live fonts or hairline unexpanded strokes | Auto-converted via `type.createOutlines` & `object.path.outlineStroke` |
 | **Canvas Proportions** | Forced `4000×4000` regardless of layout | Design-driven aspect ratio (`1:1` to `21:9`) scaled cleanly to `15.0–24.0 MP` |
@@ -169,6 +185,9 @@ Add VectorCraft CLI to your agent's MCP config (`~/.gemini/config/mcp_config.jso
 <summary><strong>Click to expand CLI commands for verification & metadata generation</strong></summary>
 
 ```bash
+# Convert clean reference art to EPS-9-ready SVG (vLLM -> HF Space -> Local HF -> Offline VectorCraft Trace)
+python scripts/unlimited_svg_bridge.py --input ./ref_espresso.jpg --output ./espresso.svg --backend auto --target-mp 16
+
 # Verify a single asset (EPS Level 2, RGB JPG, PDF-compatible AI, EPS-only ZIP + EPS roundtrip PNG)
 python scripts/package_and_verify.py --dir ./my_asset --slug my_asset --render-check
 
@@ -250,9 +269,10 @@ microstock-skill/
 │   ├── fit_canvas_to_design.py            # Artboard fit + uniform MP scaler
 │   ├── generate_metadata.py               # CSVs + metadata.txt + JPEG XMP/IPTC writer
 │   ├── launch_vectorcraft_mcp.ps1         # Optional desktop GUI bridge
-│   └── package_and_verify.py              # Single/batch asset & EPS roundtrip checker
+│   ├── package_and_verify.py              # Single/batch asset & EPS roundtrip checker
+│   └── unlimited_svg_bridge.py            # Baidu Unlimited-SVG + VC Trace & SVG sanitizer
 └── examples/
-    ├── previews/                          # 8 curated PNG previews across 4 themes
+    ├── previews/                          # 9 curated PNG previews across 5 themes
     ├── sample_asset/                      # Complete 5-file deliverable sample
     └── sample_metadata/                   # Real 10-row CSVs & metadata.txt
 ```

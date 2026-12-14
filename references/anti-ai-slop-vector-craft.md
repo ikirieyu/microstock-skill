@@ -70,6 +70,14 @@ Sebelum memanggil `draw_shape` / `draw_path`:
 - Jika memakai gaya ber-outline (*inked/monoline*): gunakan ketebalan konsisten yang proporsional terhadap sisi terpendek desain (misal `~0.2%` dari `min(W, H)` untuk outline primer dan `~0.1%` untuk detail sekunder) dengan `cap: "round"`, `join: "round"`.
 - Untuk ikon, emblem, atau ilustrasi monoline yang akan sering di-resize pembeli, konversi stroke menjadi kurva tertutup lewat `object.path.outlineStroke` setelah revisi visual selesai.
 
+### E. Pipeline Referensi Realistis → `Unlimited-SVG` / VectorCraft Trace (Agar Objek Tidak Kaku)
+Ketika membuat barang nyata atau bentuk organik kompleks (mesin kopi vintage, kalkun realistis, satwa liar, tangan, kuliner gourmet, kendaraan, bunga realistis) yang rentan terlihat kaku bila disusun dari elips/kotak mentah:
+1. **Prompt Referensi Ramah-Vektor (`image-generator`)**:
+   - Wajib minta: *"flat editorial vector illustration style, clean closed shapes, 2-tone cel shading, uniform solid background, NO photographic noise, NO soft blur, NO drop shadow, NO text, NO logos"*.
+2. **Konversi via `unlimited_svg_bridge.py`**:
+   - Prioritaskan `baidu/Unlimited-SVG` (`vllm` / `hf-space` / `hf-local`) dengan `temperature: 0.4–0.6` untuk ilustrasi artistik atau `0.0–0.2` untuk diagram presisi; atau gunakan fallback offline `vectorcraft-trace` (`colors: 16–28`, `overlapping`, `gradients: false`).
+   - Pastikan letterbox abu-abu `2048×2048` terhapus, `<filter>`/`opacity < 1` dibersihkan, dan artboard dirapatkan ke bounding box objek (`artboard.fitToArt`) pada skala `15–24 MP`.
+
 ---
 
 ## 4. Kriteria Lolos Inspeksi Visual (Loop Revisi)

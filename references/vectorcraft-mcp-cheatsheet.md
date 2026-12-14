@@ -111,10 +111,23 @@ python .agents/skills/vectorcraft-microstock/scripts/fit_canvas_to_design.py --i
 
 ---
 
-## 4. Fallback CLI Headless (Bila Memeriksa atau Konversi Batch)
+## 4. Fallback CLI Headless & Konversi `Unlimited-SVG` / Image Trace
 
 ```powershell
 & "C:\Program Files\ArtCraft\VectorCraft\vectorcraft-cli.exe" info "<slug>.eps"
 & "C:\Program Files\ArtCraft\VectorCraft\vectorcraft-cli.exe" convert "<slug>.eps" "qa/eps_roundtrip.png" --ppi 18
 ```
 > Mengonversi ulang `<slug>.eps` ke PNG via `vectorcraft-cli convert` adalah cara paling akurat untuk memverifikasi bahwa file EPS Level 2 hasil ekspor ter-render persis sama dengan kanvas master tanpa artefak gradien atau clipping!
+
+### Hybrid Neural & Native Tracing (`unlimited_svg_bridge.py`)
+```powershell
+# Otomatis (vllm -> hf-space -> hf-local -> vectorcraft-trace)
+python .agents/skills/vectorcraft-microstock/scripts/unlimited_svg_bridge.py --input "ref.jpg" --output "organic.svg" --backend auto --temperature 0.5
+
+# Pakai server Unlimited-SVG vLLM lokal/cloud (set UNLIMITED_SVG_URL=http://127.0.0.1:10000/v1)
+python .agents/skills/vectorcraft-microstock/scripts/unlimited_svg_bridge.py --input "ref.jpg" --output "organic.svg" --backend vllm --temperature 0.2
+
+# Pakai VectorCraft built-in multi-color tracer (100% offline, 0 raster, target 16 MP)
+python .agents/skills/vectorcraft-microstock/scripts/unlimited_svg_bridge.py --input "ref.jpg" --output "organic.svg" --backend vectorcraft-trace --trace-colors 24 --target-mp 16
+```
+- Catatan `imageTrace.makeAndExpand` pada VectorCraft `0.25.2`: ketika `byColor: true` dipakai, `autoGrouping` harus `false`. Script di atas sudah mengatur kombinasi paling bersih (`mode: "color"`, `palette: "limited"`, `method: "overlapping"`, `gradients: false`, `paths: 85`, `corners: 75`, `noise: 4`).
