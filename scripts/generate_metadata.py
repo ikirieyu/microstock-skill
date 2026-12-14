@@ -240,10 +240,21 @@ def validate_item(item: dict[str, Any], allow_trademarks: bool = False) -> tuple
     errors.extend(c_errs)
     warnings.extend(c_warns)
 
+    def _yes_no(val: Any, default: bool) -> str:
+        if isinstance(val, bool):
+            return "yes" if val else "no"
+        if isinstance(val, str):
+            s = val.strip().lower()
+            if s in ("no", "false", "0", ""):
+                return "no"
+            if s in ("yes", "true", "1"):
+                return "yes"
+        return "yes" if default else "no"
+
     releases = str(item.get("releases", "")).strip()
-    illustration = "yes" if item.get("illustration", True) else "no"
-    mature = "yes" if item.get("mature_content", False) else "no"
-    editorial = "yes" if item.get("editorial", False) else "no"
+    illustration = _yes_no(item.get("illustration"), True)
+    mature = _yes_no(item.get("mature_content"), False)
+    editorial = _yes_no(item.get("editorial"), False)
 
     normalized = {
         "slug": slug,
