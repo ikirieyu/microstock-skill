@@ -81,9 +81,10 @@ Bila pengguna meminta pembuatan banyak desain sekaligus (misalnya **10 desain be
 
 **DILARANG memanggil `draw_shape` / `draw_path` sebelum menyelesaikan riset berikut:**
 
-1. **Riset Tren & Peluang Unduhan Tinggi (`search_web`)**:
+1. **Riset Tren, Jenis Produk Nyata & Referensi Gambar (`search_web` + Studi Visual WAJIB)**:
+   - **Jangan hanya mengandalkan pencarian keyword teks lalu menebak bentuk/rumus sendiri!** Pahami dulu **jenis/kategori produk komersial yang benar-benar dicari desainer** pada topik tersebut (misalnya untuk `halftone`: *45° linear gradient transition strips*, *radial sphere shading*, *variable-width line screen engraving*, *manga speedlines + Ben-Day frame*, *op-art distortion grid*, *seamless halftone tile*, dst.).
+   - **Cari & Inspeksi Referensi Gambar Nyata terlebih dahulu**: gunakan `browser` (membuka galeri Adobe Stock / Shutterstock / Vecteezy bila aktif) atau buat lembar studi referensi visual via `image-generator` dan baca dengan `read_file` untuk mempelajari **proporsi asli, kepadatan elemen (seperti dot pitch rapat vs jarak renggang), screen angle (`45°`), alur negatif-positif, serta anatomi desain komersial terbaik** sebelum mulai menggambar atau menulis skrip geometri.
    - Cek tanggal hari ini dan targetkan **4–8 minggu ke depan** (momen musiman/event/kampanye komersial) atau kebutuhan evergreen B2B/komersial bervolume tinggi (lihat panduan niche di [anti-ai-slop-vector-craft.md](./references/anti-ai-slop-vector-craft.md)).
-   - Cari query aktual: tren desain vektor microstock terbaru, kebutuhan desainer UI/kemasan/editorial, serta celah sub-niche yang spesifik (hindari tema klise *AI slop* yang jenuh).
    - Validasi **siapa pembelinya** (desainer web, studio kemasan, pembuat presentasi, penerbit editorial) dan bagaimana aset akan dipakai ulang (butuh *copy space*, isolasi objek yang mudah dipindah, atau modularitas set).
 2. **Audit Keamanan IP, Trademark & Anti-Jenuh Microstock**:
    - **NOL** merek dagang, logo nyata, karakter berhak cipta, desain produk ikonik bermerek, wajah orang nyata, atau properti ikonik tanpa rilis.

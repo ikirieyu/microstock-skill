@@ -31,9 +31,11 @@ Jalankan pencarian web sebelum menentukan topik:
   - *Bisa dipakai di mana?* (Hero banner web butuh copy space; set ikon butuh jarak rapi antar item; label butuh teks yang mudah diganti atau ornamen seimbang).
   - *Apakah aman IP?* Pastikan nol logo asli, karakter berhak cipta, atau desain produk ikonik bermerek.
 
-### Langkah B: Riset Visual & Penyusunan Cetak Biru (*Blueprint*)
-Sebelum memanggil `draw_shape` / `draw_path`:
-1. Cari referensi bentuk nyata objek yang akan digambar (misalnya proporsi mesin espresso, bentuk daun eucalyptus asli, sudut perspektif isometrik panel surya, atau detail struktur lencana klasik).
+### Langkah B: Riset Visual, Studi Referensi Nyata & Penyusunan Cetak Biru (*Blueprint*)
+Sebelum memanggil `draw_shape` / `draw_path` atau menulis formula geometri prosedural:
+1. **Wajib melihat referensi visual nyata terlebih dahulu**:
+   - Gunakan subagent `browser` untuk mencari galeri referensi di internet / microstock nyata (atau bila `browser` tidak tersedia, panggil `image-generator` untuk membuat visual study sheet), lalu **inspeksi file gambarnya dengan `read_file`**.
+   - Pelajari anatomi visual, rasio jarak negatif-positif, kurva siluet, dan struktur elemen (misalnya proporsi mesin espresso, bentuk daun eucalyptus asli, sudut screen `45°` & kepadatan titik halftone, atau detail lencana klasik) agar desain tidak lahir dari tebakan rumus semata.
 2. Tulis rencana teknis ringkas:
    - **Gaya Visual**: Pilih satu gaya konsisten — misal *Modern Flat Editorial dengan Cel-Shading*, *Clean Monoline Badge Set*, *Mid-Century Geometric*, atau *Botanical Organic Cutout*.
    - **Palet Terkurasi (4–8 warna hex)**:
@@ -89,3 +91,14 @@ Saat meninjau `qa/preview_vN.png` dengan `read_file`, wajib tolak dan revisi ula
 - Teks belum dikonversi ke outline, jarak huruf (*kerning/padding*) sempit, atau terpotong bingkai.
 - Warna objek utama tenggelam dalam warna background (kontras nilai terang-gelap lemah).
 - Ukuran artboard dan margin pas mengikuti desain (`artboard.fitToArt` untuk objek terisolasi, atau bingkai proporsional untuk banner/poster), tanpa ruang kosong mubazir dan dengan total bounding box artwork yang memenuhi `>= 4 MP` untuk Shutterstock.
+
+---
+
+### F. Standar Konstruksi Halftone, Line-Screen & Manga Screen Tone Autentik
+
+Saat membuat aset *halftone* komersial secara prosedural/geometris di VectorCraft, hindari grid titik lurus `0°/90°` yang renggang (terlihat seperti polkadot mainan). Ikuti kaidah cetak *screen printing* dan stok grafis profesional:
+1. **Sudut Lattice Klasik `45°`**: Putar sumbu kisi titik sebesar `45°` (`u = x*cos(45°) + y*sin(45°)`, `v = -x*sin(45°) + y*cos(45°)`) untuk semua *dot halftone* standar (*linear gradient strip*, *Ben-Day comic corner*, *3D halftone sphere*, dan *seamless tile*).
+2. **Kepadatan Tumpang-Tindih di Zona Gelap (*Shadow Merge*)**: Agar gradasi terasa menyatu seperti tinta cetak asli, atur radius titik maksimum sedikit melampaui setengah jarak antar-pusat kisi (`r_max >= 0.56 * pitch` hingga `0.68 * pitch`) sehingga titik bayangan bersentuhan/menyatu membentuk area padat, lalu menyusut halus menuju `0` memakai kurva `smoothstep` tanpa pemotongan kotak mendadak.
+3. **Pemotongan Bersih di Tepi Bentuk (*Strict Shape Clipping*)**: Titik *halftone* di dalam lingkaran, bola 3D, pita ombak, atau bingkai tidak boleh menonjol keluar dari kontur induknya. Filter pusat titik memakai jarak terhadap tepi dalam (`dist <= R - r_dot`) atau gunakan *clipping path* bersih.
+4. **Line-Screen / Engraving Waves**: Untuk variasi non-titik, pakai pita garis paralel sejajar (horizontal atau miring halus) yang ketebalan *fill*-nya membengkak dari pita menyatu di puncak gelombang (`tebal ≈ pitch`) ke garis tipis tajam `2–3 pt` (*outline* dikonversi ke *closed polygon ribbons* agar aman di EPS 9).
+5. **Batas Kepadatan Path EPS**: Seimbangkan *pitch* agar jumlah objek per file berkisar `600–2.200` path vektor bersih (`0.15–3 MB` EPS), tetap ringan dibuka di Illustrator maupun memenuhi syarat `<= 45 MB` Adobe Stock.
